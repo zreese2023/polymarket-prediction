@@ -1,7 +1,7 @@
 # The goal of polyMain is to run everything in order
 
 import numpy as np
-
+import json
 from demo import demoGame
 from getTime import showBestBuy, showBestSell
 from Polydata import getSportsTags, getClosedMarketData
@@ -14,17 +14,9 @@ wantedSports = ("nba", "nfl")
 
 def main():
 
-    allRecords = []
-    seenIds = set()
-
-    sportsTags = getSportsTags(wantedSports)
-
-    for i in sportsTags:
-
-        for j in sportsTags[i]:
-
-            rawMarkets = getClosedMarketData(j)
-            allRecords += cleanMarkets(rawMarkets, i, seenIds)
+    f = open("polyGames.json")
+    allRecords = json.load(f)
+    f.close()
 
     print(f"{len(allRecords)} clean markets total")
 
